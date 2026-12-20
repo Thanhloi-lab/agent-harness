@@ -1,0 +1,60 @@
+{
+  "name": "agent-harness",
+  "version": "0.1.0",
+  "description": "Standalone Global Agent Harness: lightweight boundary hygiene, spill locator, repeat-tool loop guard, append-only history ledger, bounded project profile, and evidence-backed reflection for Antigravity, Codex, Claude Code, Cursor, Windsurf, and Gemini CLI.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Thanhloi-lab/agent-harness.git"
+  },
+  "homepage": "https://github.com/Thanhloi-lab/agent-harness#readme",
+  "bugs": {
+    "url": "https://github.com/Thanhloi-lab/agent-harness/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "agent-harness": "./dist/cli/index.js",
+    "ahar": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test:build": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run test:build && node --test .test-dist/test/unit .test-dist/test/integration",
+    "bench": "npm run build && npm run test:build && node .test-dist/test/bench/run-bench.js"
+  },
+  "keywords": [
+    "agent",
+    "harness",
+    "antigravity",
+    "codex",
+    "claude-code",
+    "cursor",
+    "gemini-cli",
+    "mcp",
+    "skills",
+    "cli"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
