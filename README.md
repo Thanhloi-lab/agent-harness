@@ -10,33 +10,33 @@ A standalone, zero-dependency **Global Agent Harness** (Node.js ESM ≥ 20) comp
 
 ## Quick Start (1 command — works directly from GitHub or npm!)
 
-Built `dist/` files are committed alongside `"prepare": "npm run build"`, so pushing this repo to GitHub lets anyone run **`install`** and **`uninstall`** immediately via `npx` — on **npm 10/11** AND **npm 12+** (where `allow-git=none` is the new default):
+Built `dist/` files are committed alongside `"prepare": "npm run build"`, so anyone can run **`install`** and **`uninstall`** directly from GitHub via `npx`:
 
 ```bash
-# Works on ALL npm versions (including npm 12+ with zero extra flags, ~1.3s):
-npx --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness install
-npx --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness uninstall
-
-# Short GitHub shorthand (on npm 12+, add --allow-git=all; on npm 10/11 omit it):
+# Shortest GitHub shorthand (on npm 12+, keep --allow-git=all; on npm 10/11 omit it):
 npx --allow-git=all --yes github:Thanhloi-lab/agent-harness install
 npx --allow-git=all --yes github:Thanhloi-lab/agent-harness uninstall
+
+# Fastest tarball route (~1s, skips TypeScript download; on npm 12+, keep --allow-remote=all):
+npx --allow-remote=all --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness install
+npx --allow-remote=all --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness uninstall
 ```
 
 Preview before changing anything with `--dry-run`, or opt into pointers / hooks / Micro-MCP:
 
 ```bash
 # Dry-run preview
-npx --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness install --dry-run
+npx --allow-git=all --yes github:Thanhloi-lab/agent-harness install --dry-run
 
 # Optional extras: tiny marked pointer (<=350 chars), Claude/Codex guard hooks, or 4-tool Micro-MCP
-npx --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness install --with-pointer --with-hooks
-npx --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness install --with-mcp
+npx --allow-git=all --yes github:Thanhloi-lab/agent-harness install --with-pointer --with-hooks
+npx --allow-git=all --yes github:Thanhloi-lab/agent-harness install --with-mcp
 
 # Revert skills/hooks/MCP while keeping project profile & ledger data
-npx --yes -p https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz agent-harness uninstall --keep-data
+npx --allow-git=all --yes github:Thanhloi-lab/agent-harness uninstall --keep-data
 
 # Optional: install globally so `ahar` is on PATH and hooks/MCP run in <30ms
-npm i -g https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz
+npm i -g --allow-remote=all https://github.com/Thanhloi-lab/agent-harness/archive/refs/heads/main.tar.gz
 ahar doctor
 ```
 
